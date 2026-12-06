@@ -1,0 +1,15 @@
+You turned, but there is no quarter
+You need to pay first
+You inserted a quarter
+You cannot insert another quarter
+Quarter returned
+You inserted a quarter
+You turned...
+A gumball comes rolling out
+You inserted a quarter
+You turned...
+A gumball comes rolling out
+Out of gumballs!
+Sold out; no quarter accepted
+Sold out
+No gumball dispensed

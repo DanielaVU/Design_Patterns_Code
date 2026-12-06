@@ -1,0 +1,20 @@
+Popper on
+Popping popcorn
+Lights dimmed to 10%
+Screen down
+Projector on
+Projector input: streaming player
+Widescreen mode
+Amplifier on
+Amplifier input: streaming player
+Surround sound enabled
+Volume: 5
+Player on
+Playing A movie
+Popper off
+Lights on
+Screen up
+Projector off
+Amplifier off
+Movie stopped
+Player off

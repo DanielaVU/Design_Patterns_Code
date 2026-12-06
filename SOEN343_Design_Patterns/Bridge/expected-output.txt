@@ -1,0 +1,5 @@
+Tech monthly: 5000.0
+Sales hourly: 4500.0
+Same tech employee, hourly: 5600.0
+Drawing a red circle
+Drawing a blue square

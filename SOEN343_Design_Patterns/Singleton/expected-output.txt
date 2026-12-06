@@ -1,0 +1,5 @@
+Eager: true
+Static block: true
+Lazy: true
+Synchronized: true
+Double-checked locking: true

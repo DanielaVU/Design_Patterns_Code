@@ -1,0 +1,2 @@
+Analyzing JSON: {"symbol":"ABC","price":123.45}
+Honk

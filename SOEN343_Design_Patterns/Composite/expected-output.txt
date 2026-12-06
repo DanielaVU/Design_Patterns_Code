@@ -1,0 +1,15 @@
+
+ALL MENUS, All menus combined
+
+PANCAKE HOUSE MENU, Breakfast
+  Blueberry Pancakes (v), $3.49 -- Pancakes with blueberries
+
+DINER MENU, Lunch
+  Pasta (v), $3.89 -- Spaghetti with Marinara Sauce, and a slice of sourdough bread
+  BLT, $2.99 -- Bacon, lettuce and tomato
+
+DESSERT MENU, Dessert of course!
+  Apple Pie (v), $1.59 -- Apple pie with a flaky crust
+
+CAFE MENU, Dinner
+  Veggie Burger (v), $3.99 -- Veggie burger on a bun

@@ -1,0 +1,3 @@
+Quack
+Quack
+Counted quacks: 1

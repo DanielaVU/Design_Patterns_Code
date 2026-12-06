@@ -1,0 +1,18 @@
+BREAKFAST
+K&B Pancake Breakfast, $2.99 -- Pancakes with scrambled eggs and toast
+Regular Pancake Breakfast, $2.99 -- Pancakes with fried eggs and sausage
+Blueberry Pancakes, $3.49 -- Pancakes with blueberries
+Waffles, $3.59 -- Waffles with blueberries or strawberries
+LUNCH
+Vegetarian BLT, $2.99 -- Fakin' Bacon with lettuce and tomato
+BLT, $2.99 -- Bacon with lettuce and tomato
+Soup of the day, $3.29 -- Soup with potato salad
+Hot Dog, $3.05 -- Hot dog with sauerkraut and relish
+Steamed Veggies and Brown Rice, $3.99 -- Steamed vegetables over brown rice
+Enhanced for loop:
+K&B Pancake Breakfast
+Regular Pancake Breakfast
+Blueberry Pancakes
+Waffles
+DFS: A B D C 
+BFS: A B C D 

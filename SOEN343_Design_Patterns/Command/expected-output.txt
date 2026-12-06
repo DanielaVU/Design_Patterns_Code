@@ -1,0 +1,6 @@
+Light on
+Light on
+Garage door open
+Garage door closed
+Light on
+Light off

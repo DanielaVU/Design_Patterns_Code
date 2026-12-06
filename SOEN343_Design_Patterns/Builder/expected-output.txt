@@ -1,0 +1,5 @@
+Hotel: Park hotel; events: [Evening show]; restaurants: [Park restaurant]; tickets: 2
+Car: 2 seats, Sport engine, trip computer=true, GPS=true
+Manual: Seat capacity: 2; Engine: Sport engine; Use the trip computer to track distance; Use GPS for navigation
+Car: 5 seats, SUV engine, trip computer=false, GPS=true
+House: [Walls, Doors, Windows, Roof, Garage]
