@@ -1,0 +1,15 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Memento  |  Text editor snapshots";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"History" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>History</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- editor: TextEditor {final}<BR ALIGN="LEFT"/>- snapshots: Deque&lt;TextEditor.Memento&gt; {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ History(editor: TextEditor)<BR ALIGN="LEFT"/>+ edit(text: String): void<BR ALIGN="LEFT"/>+ undo(): void</FONT></TD></TR></TABLE>>];
+"TextEditor" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>TextEditor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- text: String</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ setText(text: String): void<BR ALIGN="LEFT"/>+ getText(): String<BR ALIGN="LEFT"/>+ save(): Memento<BR ALIGN="LEFT"/>+ restore(memento: Memento): void</FONT></TD></TR></TABLE>>];
+"TextEditor.Memento" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>TextEditor.Memento</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- text: String {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- Memento(text: String)</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "History" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"TextEditor" -> "TextEditor.Memento" [arrowhead=vee, style=dashed, constraint=true, label="creates / reads"];
+"History" -> "TextEditor" [arrowhead=vee, constraint=true, label="editor"];
+"History" -> "TextEditor.Memento" [arrowhead=vee, constraint=true, label="snapshots (0..*)"];
+}

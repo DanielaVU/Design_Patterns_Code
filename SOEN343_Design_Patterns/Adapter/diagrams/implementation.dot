@@ -1,0 +1,19 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Adapter  |  XML-to-JSON stock analytics";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"CoreApplication" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>CoreApplication</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- analytics: StockAnalytics {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ CoreApplication(analytics: StockAnalytics)<BR ALIGN="LEFT"/>+ run(): void</FONT></TD></TR></TABLE>>];
+"StockAnalytics" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>StockAnalytics</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ analyze(xml: String): void</FONT></TD></TR></TABLE>>];
+"XmlToJsonAdapter" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>XmlToJsonAdapter</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- library: AnalyticsLibrary {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ XmlToJsonAdapter(library: AnalyticsLibrary)<BR ALIGN="LEFT"/>+ analyze(xml: String): void</FONT></TD></TR></TABLE>>];
+"AnalyticsLibrary" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>AnalyticsLibrary</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ analyzeJson(json: String): void</FONT></TD></TR></TABLE>>];
+"StockDataProvider" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>StockDataProvider</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getStockData(): String</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "CoreApplication" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"Main" -> "XmlToJsonAdapter" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"CoreApplication" -> "StockDataProvider" [arrowhead=vee, style=dashed, constraint=true, label="gets XML"];
+"StockAnalytics" -> "XmlToJsonAdapter" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"CoreApplication" -> "StockAnalytics" [arrowhead=vee, constraint=true, label="analytics"];
+"XmlToJsonAdapter" -> "AnalyticsLibrary" [arrowhead=vee, constraint=false, label="library"];
+}

@@ -1,0 +1,16 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Facade  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"Facade" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Facade</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- subsystem references</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ subsystemOperation()</FONT></TD></TR></TABLE>>];
+"SubsystemA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>SubsystemA</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationA()</FONT></TD></TR></TABLE>>];
+"SubsystemB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>SubsystemB</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationB()</FONT></TD></TR></TABLE>>];
+"SubsystemC" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>SubsystemC</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationC()</FONT></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "Facade" [arrowhead=vee, style=dashed, constraint=true, label="one simple call"];
+"Facade" -> "SubsystemA" [arrowhead=vee, constraint=true, label="coordinates"];
+"Facade" -> "SubsystemB" [arrowhead=vee, constraint=true, label="coordinates"];
+"Facade" -> "SubsystemC" [arrowhead=vee, constraint=true, label="coordinates"];
+}

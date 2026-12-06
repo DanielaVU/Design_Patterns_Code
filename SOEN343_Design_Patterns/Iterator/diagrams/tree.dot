@@ -1,0 +1,22 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Iterator  |  Tree: breadth-first and depth-first";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U><BR ALIGN="LEFT"/><U>- printTree(iterator: Iterator&lt;TreeNode&gt;): void</U></FONT></TD></TR></TABLE>>];
+"TreeCollection" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>TreeCollection</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- root: TreeNode {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ TreeCollection(root: TreeNode)<BR ALIGN="LEFT"/>+ getDepthIterator(): Iterator&lt;TreeNode&gt;<BR ALIGN="LEFT"/>+ getBreadthIterator(): Iterator&lt;TreeNode&gt;</FONT></TD></TR></TABLE>>];
+"TreeNode" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>TreeNode</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">~ value: String {final}<BR ALIGN="LEFT"/>~ children: List&lt;TreeNode&gt; {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ TreeNode(value: String, children: TreeNode[])</FONT></TD></TR></TABLE>>];
+"DepthFirstIterator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>DepthFirstIterator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- stack: Deque&lt;TreeNode&gt; {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ DepthFirstIterator(root: TreeNode)<BR ALIGN="LEFT"/>+ hasNext(): boolean<BR ALIGN="LEFT"/>+ next(): TreeNode</FONT></TD></TR></TABLE>>];
+"BreadthFirstIterator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>BreadthFirstIterator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- queue: Queue&lt;TreeNode&gt; {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ BreadthFirstIterator(root: TreeNode)<BR ALIGN="LEFT"/>+ hasNext(): boolean<BR ALIGN="LEFT"/>+ next(): TreeNode</FONT></TD></TR></TABLE>>];
+"java.util.Iterator<T>" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#F2F3F5"><FONT POINT-SIZE="11">«library interface»</FONT><BR/><B>java.util.Iterator&lt;T&gt;</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ hasNext(): boolean<BR ALIGN="LEFT"/>+ next(): T<BR ALIGN="LEFT"/>+ remove(): void {optional}</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "TreeCollection" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"TreeCollection" -> "DepthFirstIterator" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"TreeCollection" -> "BreadthFirstIterator" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"java.util.Iterator<T>" -> "DepthFirstIterator" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"java.util.Iterator<T>" -> "BreadthFirstIterator" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"TreeCollection" -> "TreeNode" [arrowhead=vee, constraint=false, label="root"];
+"TreeNode" -> "TreeNode" [arrowhead=vee, constraint=false, label="children (0..*)"];
+"DepthFirstIterator" -> "TreeNode" [arrowhead=vee, constraint=false, label="stack (0..*)"];
+"BreadthFirstIterator" -> "TreeNode" [arrowhead=vee, constraint=false, label="queue (0..*)"];
+}

@@ -1,0 +1,30 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="FactoryMethod  |  Duck creators and products";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"DuckCreator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>DuckCreator</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><I>+ createDuck(): Quackable</I><BR ALIGN="LEFT"/>+ simulate(): void</FONT></TD></TR></TABLE>>];
+"MallardDuckCreator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>MallardDuckCreator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createDuck(): Quackable</FONT></TD></TR></TABLE>>];
+"CountingDuckCreator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>CountingDuckCreator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createDuck(): Quackable</FONT></TD></TR></TABLE>>];
+"Quackable" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Quackable</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"MallardDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>MallardDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"QuackCounter" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>QuackCounter</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- duck: Quackable {final}<BR ALIGN="LEFT"/><U>- numberOfQuacks: int</U></FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ QuackCounter(duck: Quackable)<BR ALIGN="LEFT"/>+ quack(): void<BR ALIGN="LEFT"/><U>+ getQuacks(): int</U></FONT></TD></TR></TABLE>>];
+"RedheadDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>RedheadDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"DuckCall" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>DuckCall</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"RubberDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>RubberDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "DuckCreator" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"DuckCreator" -> "Quackable" [arrowhead=vee, style=dashed, constraint=false, label="uses / returns"];
+"MallardDuckCreator" -> "MallardDuck" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"CountingDuckCreator" -> "MallardDuck" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"CountingDuckCreator" -> "QuackCounter" [arrowhead=vee, style=dashed, constraint=false, label="wraps"];
+"DuckCreator" -> "MallardDuckCreator" [dir=back, arrowtail=empty, style=solid, weight=5];
+"DuckCreator" -> "CountingDuckCreator" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Quackable" -> "MallardDuck" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Quackable" -> "QuackCounter" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Quackable" -> "RedheadDuck" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Quackable" -> "DuckCall" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Quackable" -> "RubberDuck" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"QuackCounter" -> "Quackable" [arrowhead=vee, constraint=false, label="duck"];
+}

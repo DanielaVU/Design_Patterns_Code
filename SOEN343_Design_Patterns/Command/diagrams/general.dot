@@ -1,0 +1,17 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Command  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"Invoker" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Invoker</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- command: Command</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ setCommand(command: Command)<BR ALIGN="LEFT"/>+ executeCommand()</FONT></TD></TR></TABLE>>];
+"Command" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Command</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ execute()<BR ALIGN="LEFT"/>+ undo()</FONT></TD></TR></TABLE>>];
+"ConcreteCommand" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteCommand</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- receiver: Receiver</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ execute()<BR ALIGN="LEFT"/>+ undo()</FONT></TD></TR></TABLE>>];
+"Receiver" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Receiver</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ action()</FONT></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "Invoker" [arrowhead=vee, style=dashed, constraint=true, label="configures"];
+"Client" -> "ConcreteCommand" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"Invoker" -> "Command" [arrowhead=vee, constraint=false, label="triggers"];
+"Command" -> "ConcreteCommand" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"ConcreteCommand" -> "Receiver" [arrowhead=vee, constraint=false, label="delegates"];
+}

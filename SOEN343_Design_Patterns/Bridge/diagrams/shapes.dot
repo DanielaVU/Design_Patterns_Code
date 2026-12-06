@@ -1,0 +1,20 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Bridge  |  Shape and color";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"Shape" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>Shape</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># color: Color</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Shape(color: Color)<BR ALIGN="LEFT"/><I>+ draw(): void</I></FONT></TD></TR></TABLE>>];
+"Circle" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Circle</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Circle(color: Color)<BR ALIGN="LEFT"/>+ draw(): void</FONT></TD></TR></TABLE>>];
+"Square" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Square</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Square(color: Color)<BR ALIGN="LEFT"/>+ draw(): void</FONT></TD></TR></TABLE>>];
+"Color" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Color</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getColor(): String</FONT></TD></TR></TABLE>>];
+"Red" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Red</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getColor(): String</FONT></TD></TR></TABLE>>];
+"Blue" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Blue</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getColor(): String</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "Shape" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"Shape" -> "Circle" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Shape" -> "Square" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Color" -> "Red" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Color" -> "Blue" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Shape" -> "Color" [dir=both, arrowtail=odiamond, arrowhead=vee, constraint=false, label="color"];
+}

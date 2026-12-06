@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Command — SOEN 343</title><style>*{box-sizing:border-box} body{margin:0;background:#f1f5f9;color:#172436;font:16px/1.65 system-ui,-apple-system,Segoe UI,Arial,sans-serif} main{max-width:1500px;margin:30px auto;padding:36px 44px;background:#fff;border:1px solid #dbe3ec;border-radius:12px} h1{font-size:2rem;line-height:1.2;margin:0 0 20px;color:#152b46} h2{margin:32px 0 12px;padding-top:15px;border-top:1px solid #dbe3ec;font-size:1.3rem;color:#183d65} h3{font-size:1.1rem;color:#254a70} a{color:#1c5c99} img{display:block;width:auto;max-width:100%;height:auto;margin:14px auto;border:1px solid #dbe3ec;border-radius:6px;padding:8px} table{width:100%;border-collapse:collapse;margin:16px 0} td,th{border:1px solid #dbe3ec;padding:9px 12px;text-align:left;vertical-align:top} th{background:#eaf1f8} pre{background:#eef3f8;padding:16px;overflow:auto;border-radius:8px} code{font-family:Consolas,monospace;font-size:.91em} nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin-bottom:24px;color:#53667b} .kicker{color:#56728e;font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:700} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:12px} .cards a{display:block;background:#f8fafc;border:1px solid #dbe3ec;border-radius:8px;padding:15px;text-decoration:none} .cards a:hover{background:#eaf1f8} .cards small{display:block;color:#526274;margin-top:4px} @media(max-width:680px){main{margin:0;padding:18px;border:none;border-radius:0} h1{font-size:1.6rem}} @media print{body{background:white}main{margin:0;padding:0;border:none}nav{display:none}img{break-inside:avoid}}</style></head><body><main><nav><a href="../START_HERE.html">All patterns</a><span>10 / 17</span><a href="../Builder/Study.html">← Builder</a><a href="../Iterator/Study.html">Iterator →</a></nav><div class="kicker">SOEN 343 · Pattern study guide</div><h1>Command</h1>
+<p><strong>Lecture source:</strong> After-midterm PDF pp. 94–110</p>
+<p>Remote control with interchangeable light and garage door commands, undo and history.</p>
+<h2>1. What is it used for?</h2>
+<p><strong>Behavioral pattern.</strong> Use it to turn a request into an object. The sender can trigger, store or undo requests without knowing how the receiver performs them.</p>
+<p><strong>Exam clue:</strong> Invoker triggers a command; command knows its receiver. The implementation stores prior state for reliable undo.</p>
+<h2>2. General anatomy</h2>
+<p><a href="diagrams/general.svg" title="Open full-size SVG"><img src="diagrams/general.svg" alt="General Command class diagram"></a></p>
+<p><a href="diagrams/general.svg">Open scalable SVG</a> · <a href="diagrams/general.dot">Editable Graphviz source</a></p>
+<p>The general diagram is a teaching model of the pattern, not a claim that every implementation must contain every class or method.</p>
+<h2>3. Anatomy in the lecture example</h2>
+<h3>Remote control and undo</h3>
+<p><a href="diagrams/implementation.svg" title="Open full-size SVG"><img src="diagrams/implementation.svg" alt="Remote control and undo class diagram"></a></p>
+<p><a href="diagrams/implementation.svg">Open scalable SVG</a> · <a href="diagrams/implementation.dot">Editable Graphviz source</a></p>
+<h2>4. Match the roles</h2>
+<table>
+<thead>
+<tr>
+  <th>General role</th>
+  <th>In this code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Invoker</td>
+  <td>SimpleRemoteControl</td>
+</tr>
+<tr>
+  <td>Command</td>
+  <td>Command</td>
+</tr>
+<tr>
+  <td>Concrete commands</td>
+  <td>LightOnCommand, LightOffCommand, GarageDoorOpenCommand</td>
+</tr>
+<tr>
+  <td>Receivers</td>
+  <td>Light, GarageDoor</td>
+</tr>
+<tr>
+  <td>Client</td>
+  <td>Main</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Who creates what, and who calls what?</h2>
+<p>Main constructs Light and LightOnCommand(light), then sets the remote slot. buttonWasPressed() invokes execute(), which calls light.on(). The remote saves the command in history; undoButtonWasPressed() calls undo() on the last command.</p>
+<h2>6. UML legend</h2>
+<ul>
+<li>Solid line with hollow triangle: inheritance (<code>extends</code>). Dashed line with hollow triangle: interface realization (<code>implements</code>). The triangle points to the parent/interface.</li>
+<li>Solid arrow: navigable association (a class stores a reference to another); hollow diamond: shared aggregation, with the diamond on the whole/wrapper side. <code>0..*</code> indicates a collection of references.</li>
+<li>Dashed open arrow: dependency, e.g. calls, creates or accepts as a parameter. Not every incidental Java dependency is shown.</li>
+<li><code>+</code> public, <code>-</code> private, <code>#</code> protected, <code>~</code> package-private. Underlined members are static; italic members are abstract. Braces denote selected Java modifiers or UML notes. Blue headings = interfaces, violet = abstract classes, green = concrete classes, gray = Java library roles.</li>
+<li>Implementation diagrams list explicit declared fields and methods (including constructors); inherited methods and compiler-generated constructors are not repeated. The diagrams are class-level, not object/sequence diagrams; the earlier trace explains runtime calls.</li>
+</ul>
+<h2>Run</h2>
+<p>From this folder (JDK 17+):</p>
+<pre><code class="language-sh">javac -d out *.java
+java -cp out command.Main
+</code></pre>
+<p>Open <code>Main.java</code> to follow the client. The examples are reconstructed from the slides; missing method bodies, demo data and checks are supplied for a runnable study example.</p>
+<p>Slide 106 shows undo simply calling light.off(). Here each command saves previous state so repeated button presses undo correctly as well, using the history idea from slide 107.</p>
+<nav><a href="../START_HERE.html">All patterns</a><span>10 / 17</span><a href="../Builder/Study.html">← Builder</a><a href="../Iterator/Study.html">Iterator →</a></nav></main></body></html>

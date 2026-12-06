@@ -1,0 +1,30 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="AbstractFactory  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"AbstractFactory" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>AbstractFactory</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createProductA(): AbstractProductA<BR ALIGN="LEFT"/>+ createProductB(): AbstractProductB</FONT></TD></TR></TABLE>>];
+"ConcreteFactory1" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteFactory1</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createProductA()<BR ALIGN="LEFT"/>+ createProductB()</FONT></TD></TR></TABLE>>];
+"ConcreteFactory2" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteFactory2</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createProductA()<BR ALIGN="LEFT"/>+ createProductB()</FONT></TD></TR></TABLE>>];
+"AbstractProductA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>AbstractProductA</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationA()</FONT></TD></TR></TABLE>>];
+"AbstractProductB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>AbstractProductB</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationB()</FONT></TD></TR></TABLE>>];
+"ProductA1" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ProductA1</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationA()</FONT></TD></TR></TABLE>>];
+"ProductB1" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ProductB1</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationB()</FONT></TD></TR></TABLE>>];
+"ProductA2" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ProductA2</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationA()</FONT></TD></TR></TABLE>>];
+"ProductB2" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ProductB2</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operationB()</FONT></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "AbstractFactory" [arrowhead=vee, style=dashed, constraint=true, label="requests products"];
+"AbstractFactory" -> "ConcreteFactory1" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"AbstractFactory" -> "ConcreteFactory2" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"AbstractFactory" -> "AbstractProductA" [arrowhead=vee, style=dashed, constraint=false, label="returns"];
+"AbstractFactory" -> "AbstractProductB" [arrowhead=vee, style=dashed, constraint=false, label="returns"];
+"AbstractProductA" -> "ProductA1" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"AbstractProductA" -> "ProductA2" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"AbstractProductB" -> "ProductB1" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"AbstractProductB" -> "ProductB2" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"ConcreteFactory1" -> "ProductA1" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"ConcreteFactory1" -> "ProductB1" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"ConcreteFactory2" -> "ProductA2" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"ConcreteFactory2" -> "ProductB2" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+}

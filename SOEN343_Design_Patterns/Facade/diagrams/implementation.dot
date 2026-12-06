@@ -1,0 +1,24 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Facade  |  Home theater";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"HomeTheaterFacade" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>HomeTheaterFacade</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- amp: Amplifier {final}<BR ALIGN="LEFT"/>- player: StreamingPlayer {final}<BR ALIGN="LEFT"/>- projector: Projector {final}<BR ALIGN="LEFT"/>- screen: Screen {final}<BR ALIGN="LEFT"/>- lights: TheaterLights {final}<BR ALIGN="LEFT"/>- popper: PopcornPopper {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ HomeTheaterFacade(amp: Amplifier, player: StreamingPlayer, projector: Projector, screen: Screen, lights: TheaterLights, popper: PopcornPopper)<BR ALIGN="LEFT"/>+ watchMovie(movie: String): void<BR ALIGN="LEFT"/>+ endMovie(): void</FONT></TD></TR></TABLE>>];
+"Amplifier" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Amplifier</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ on(): void<BR ALIGN="LEFT"/>+ setStreamingPlayer(player: StreamingPlayer): void<BR ALIGN="LEFT"/>+ setSurroundSound(): void<BR ALIGN="LEFT"/>+ setVolume(volume: int): void<BR ALIGN="LEFT"/>+ off(): void</FONT></TD></TR></TABLE>>];
+"StreamingPlayer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>StreamingPlayer</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ on(): void<BR ALIGN="LEFT"/>+ play(movie: String): void<BR ALIGN="LEFT"/>+ stop(): void<BR ALIGN="LEFT"/>+ off(): void</FONT></TD></TR></TABLE>>];
+"Projector" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Projector</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ on(): void<BR ALIGN="LEFT"/>+ setInput(player: StreamingPlayer): void<BR ALIGN="LEFT"/>+ wideScreenMode(): void<BR ALIGN="LEFT"/>+ off(): void</FONT></TD></TR></TABLE>>];
+"Screen" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Screen</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ down(): void<BR ALIGN="LEFT"/>+ up(): void</FONT></TD></TR></TABLE>>];
+"TheaterLights" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>TheaterLights</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ dim(level: int): void<BR ALIGN="LEFT"/>+ on(): void</FONT></TD></TR></TABLE>>];
+"PopcornPopper" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>PopcornPopper</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ on(): void<BR ALIGN="LEFT"/>+ pop(): void<BR ALIGN="LEFT"/>+ off(): void</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "HomeTheaterFacade" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"Amplifier" -> "StreamingPlayer" [arrowhead=vee, style=dashed, constraint=true, label="input"];
+"Projector" -> "StreamingPlayer" [arrowhead=vee, style=dashed, constraint=true, label="input"];
+"HomeTheaterFacade" -> "Amplifier" [arrowhead=vee, constraint=true, label="amp"];
+"HomeTheaterFacade" -> "StreamingPlayer" [arrowhead=vee, constraint=true, label="player"];
+"HomeTheaterFacade" -> "Projector" [arrowhead=vee, constraint=true, label="projector"];
+"HomeTheaterFacade" -> "Screen" [arrowhead=vee, constraint=true, label="screen"];
+"HomeTheaterFacade" -> "TheaterLights" [arrowhead=vee, constraint=true, label="lights"];
+"HomeTheaterFacade" -> "PopcornPopper" [arrowhead=vee, constraint=true, label="popper"];
+}

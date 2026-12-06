@@ -1,0 +1,22 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="FactoryMethod  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"Creator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>Creator</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ factoryMethod(): Product<BR ALIGN="LEFT"/>+ someOperation()</FONT></TD></TR></TABLE>>];
+"ConcreteCreatorA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteCreatorA</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ factoryMethod(): Product</FONT></TD></TR></TABLE>>];
+"ConcreteCreatorB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteCreatorB</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ factoryMethod(): Product</FONT></TD></TR></TABLE>>];
+"Product" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Product</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operation()</FONT></TD></TR></TABLE>>];
+"ConcreteProductA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteProductA</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operation()</FONT></TD></TR></TABLE>>];
+"ConcreteProductB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteProductB</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ operation()</FONT></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "Creator" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"Creator" -> "ConcreteCreatorA" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Creator" -> "ConcreteCreatorB" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Creator" -> "Product" [arrowhead=vee, style=dashed, constraint=false, label="uses"];
+"Product" -> "ConcreteProductA" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Product" -> "ConcreteProductB" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"ConcreteCreatorA" -> "ConcreteProductA" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"ConcreteCreatorB" -> "ConcreteProductB" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+}

@@ -1,0 +1,35 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Strategy  |  iDuck: flying and quacking";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"Duck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>Duck</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># flyBehavior: FlyBehavior<BR ALIGN="LEFT"/># quackBehavior: QuackBehavior</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ performFly(): void<BR ALIGN="LEFT"/>+ performQuack(): void<BR ALIGN="LEFT"/>+ setFlyBehavior(behavior: FlyBehavior): void<BR ALIGN="LEFT"/>+ setQuackBehavior(behavior: QuackBehavior): void<BR ALIGN="LEFT"/><I>+ display(): void</I></FONT></TD></TR></TABLE>>];
+"MallardDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>MallardDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ MallardDuck()<BR ALIGN="LEFT"/>+ display(): void</FONT></TD></TR></TABLE>>];
+"MuscovyDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>MuscovyDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ MuscovyDuck()<BR ALIGN="LEFT"/>+ display(): void</FONT></TD></TR></TABLE>>];
+"RubberDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>RubberDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ RubberDuck()<BR ALIGN="LEFT"/>+ display(): void</FONT></TD></TR></TABLE>>];
+"DonaldDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>DonaldDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ DonaldDuck()<BR ALIGN="LEFT"/>+ display(): void</FONT></TD></TR></TABLE>>];
+"FlyBehavior" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>FlyBehavior</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ fly(): void</FONT></TD></TR></TABLE>>];
+"FlyWithWings" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>FlyWithWings</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ fly(): void</FONT></TD></TR></TABLE>>];
+"FlyNoWay" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>FlyNoWay</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ fly(): void</FONT></TD></TR></TABLE>>];
+"FlyWithPlane" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>FlyWithPlane</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ fly(): void</FONT></TD></TR></TABLE>>];
+"QuackBehavior" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>QuackBehavior</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"Quack" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Quack</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"Squeak" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Squeak</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"Speak" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Speak</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+{rank=same; "Duck"; "FlyBehavior"; "QuackBehavior";}
+"Main" -> "Duck" [arrowhead=vee, style=dashed, constraint=true, label="uses / configures"];
+"Duck" -> "MallardDuck" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Duck" -> "MuscovyDuck" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Duck" -> "RubberDuck" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Duck" -> "DonaldDuck" [dir=back, arrowtail=empty, style=solid, weight=5];
+"FlyBehavior" -> "FlyWithWings" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"FlyBehavior" -> "FlyNoWay" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"FlyBehavior" -> "FlyWithPlane" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"QuackBehavior" -> "Quack" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"QuackBehavior" -> "Squeak" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"QuackBehavior" -> "Speak" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Duck" -> "FlyBehavior" [dir=both, arrowtail=odiamond, arrowhead=vee, constraint=false, label="flyBehavior"];
+"Duck" -> "QuackBehavior" [dir=both, arrowtail=odiamond, arrowhead=vee, constraint=false, label="quackBehavior"];
+}

@@ -1,0 +1,29 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Decorator  |  Starbuzz Coffee";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"Beverage" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>Beverage</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># description: String</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getDescription(): String<BR ALIGN="LEFT"/><I>+ cost(): double</I></FONT></TD></TR></TABLE>>];
+"CondimentDecorator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>CondimentDecorator</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># beverage: Beverage</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><I>+ getDescription(): String</I></FONT></TD></TR></TABLE>>];
+"DarkRoast" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>DarkRoast</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ DarkRoast()<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"Decaf" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Decaf</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Decaf()<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"Espresso" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Espresso</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Espresso()<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"HouseBlend" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>HouseBlend</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ HouseBlend()<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"Milk" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Milk</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Milk(beverage: Beverage)<BR ALIGN="LEFT"/>+ getDescription(): String<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"Mocha" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Mocha</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Mocha(beverage: Beverage)<BR ALIGN="LEFT"/>+ getDescription(): String<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"Soy" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Soy</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Soy(beverage: Beverage)<BR ALIGN="LEFT"/>+ getDescription(): String<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+"Whip" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Whip</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Whip(beverage: Beverage)<BR ALIGN="LEFT"/>+ getDescription(): String<BR ALIGN="LEFT"/>+ cost(): double</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "Beverage" [arrowhead=vee, style=dashed, constraint=true, label="wraps / uses"];
+"Beverage" -> "CondimentDecorator" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Beverage" -> "DarkRoast" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Beverage" -> "Decaf" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Beverage" -> "Espresso" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Beverage" -> "HouseBlend" [dir=back, arrowtail=empty, style=solid, weight=5];
+"CondimentDecorator" -> "Milk" [dir=back, arrowtail=empty, style=solid, weight=5];
+"CondimentDecorator" -> "Mocha" [dir=back, arrowtail=empty, style=solid, weight=5];
+"CondimentDecorator" -> "Soy" [dir=back, arrowtail=empty, style=solid, weight=5];
+"CondimentDecorator" -> "Whip" [dir=back, arrowtail=empty, style=solid, weight=5];
+"CondimentDecorator" -> "Beverage" [dir=both, arrowtail=odiamond, arrowhead=vee, constraint=false, label="beverage"];
+}

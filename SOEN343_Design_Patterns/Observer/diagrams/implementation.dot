@@ -1,0 +1,24 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Observer  |  Notification mechanism: MallardDuck and Quackologist";
+"DuckSimulator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>DuckSimulator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ simulate(factory: AbstractDuckFactory): void</FONT></TD></TR></TABLE>>];
+"QuackObservable" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>QuackObservable</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ registerObserver(observer: Observer): void<BR ALIGN="LEFT"/>+ notifyObservers(): void</FONT></TD></TR></TABLE>>];
+"Quackable" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Quackable</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void</FONT></TD></TR></TABLE>>];
+"Observer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Observer</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ update(duck: QuackObservable): void</FONT></TD></TR></TABLE>>];
+"Observable" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Observable</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- observers: List&lt;Observer&gt; {final}<BR ALIGN="LEFT"/>- duck: QuackObservable {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Observable(duck: QuackObservable)<BR ALIGN="LEFT"/>+ registerObserver(observer: Observer): void<BR ALIGN="LEFT"/>+ notifyObservers(): void</FONT></TD></TR></TABLE>>];
+"MallardDuck" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>MallardDuck</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- observable: Observable {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ quack(): void<BR ALIGN="LEFT"/>+ registerObserver(observer: Observer): void<BR ALIGN="LEFT"/>+ notifyObservers(): void<BR ALIGN="LEFT"/>+ toString(): String</FONT></TD></TR></TABLE>>];
+"Quackologist" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Quackologist</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- notifications: int</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ update(duck: QuackObservable): void<BR ALIGN="LEFT"/>+ getNotifications(): int</FONT></TD></TR></TABLE>>];
+{rank=min; "DuckSimulator";}
+"DuckSimulator" -> "Quackologist" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"QuackObservable" -> "Observer" [arrowhead=vee, style=dashed, constraint=false, label="registration parameter"];
+"Observer" -> "QuackObservable" [arrowhead=vee, style=dashed, constraint=false, label="update parameter"];
+"QuackObservable" -> "Quackable" [dir=back, arrowtail=empty, style=solid, weight=5];
+"QuackObservable" -> "Observable" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Quackable" -> "MallardDuck" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Observer" -> "Quackologist" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Observable" -> "Observer" [arrowhead=vee, constraint=false, label="observers (0..*)"];
+"Observable" -> "QuackObservable" [arrowhead=vee, constraint=false, label="duck"];
+"MallardDuck" -> "Observable" [arrowhead=vee, constraint=false, label="observable"];
+}

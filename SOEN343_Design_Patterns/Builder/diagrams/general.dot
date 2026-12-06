@@ -1,0 +1,21 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Builder  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"Director" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Director</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ construct(builder: Builder)</FONT></TD></TR></TABLE>>];
+"Builder" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Builder</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ reset()<BR ALIGN="LEFT"/>+ buildStepA()<BR ALIGN="LEFT"/>+ buildStepB()</FONT></TD></TR></TABLE>>];
+"ConcreteBuilderA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteBuilderA</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- product: ProductA</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ buildStepA()<BR ALIGN="LEFT"/>+ buildStepB()<BR ALIGN="LEFT"/>+ getResult(): ProductA</FONT></TD></TR></TABLE>>];
+"ConcreteBuilderB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteBuilderB</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- product: ProductB</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ buildStepA()<BR ALIGN="LEFT"/>+ buildStepB()<BR ALIGN="LEFT"/>+ getResult(): ProductB</FONT></TD></TR></TABLE>>];
+"ProductA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ProductA</B></TD></TR></TABLE>>];
+"ProductB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ProductB</B></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "Director" [arrowhead=vee, style=dashed, constraint=true, label="requests construction"];
+"Client" -> "ConcreteBuilderA" [arrowhead=vee, style=dashed, constraint=true, label="gets result"];
+"Director" -> "Builder" [arrowhead=vee, style=dashed, constraint=false, label="orders steps"];
+"Builder" -> "ConcreteBuilderA" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Builder" -> "ConcreteBuilderB" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"ConcreteBuilderA" -> "ProductA" [arrowhead=vee, constraint=false, label="builds"];
+"ConcreteBuilderB" -> "ProductB" [arrowhead=vee, constraint=false, label="builds"];
+}

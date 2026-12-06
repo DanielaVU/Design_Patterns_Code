@@ -1,0 +1,19 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Iterator  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"Iterator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Iterator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getNext(): Element<BR ALIGN="LEFT"/>+ hasMore(): boolean</FONT></TD></TR></TABLE>>];
+"IterableCollection" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>IterableCollection</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createIterator(): Iterator</FONT></TD></TR></TABLE>>];
+"ConcreteIterator" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteIterator</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- collection: ConcreteCollection<BR ALIGN="LEFT"/>- iterationState</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getNext(): Element<BR ALIGN="LEFT"/>+ hasMore(): boolean</FONT></TD></TR></TABLE>>];
+"ConcreteCollection" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteCollection</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- elements</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ createIterator(): Iterator</FONT></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "Iterator" [arrowhead=vee, style=dashed, constraint=true, label="traverses"];
+"Client" -> "IterableCollection" [arrowhead=vee, style=dashed, constraint=true, label="requests iterator"];
+"IterableCollection" -> "Iterator" [arrowhead=vee, style=dashed, constraint=false, label="returns"];
+"Iterator" -> "ConcreteIterator" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"IterableCollection" -> "ConcreteCollection" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"ConcreteIterator" -> "ConcreteCollection" [arrowhead=vee, constraint=false, label="reads elements"];
+"ConcreteCollection" -> "ConcreteIterator" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+}

@@ -1,0 +1,13 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Builder  |  Fluent vacation planner";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"VacationPlan" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>VacationPlan</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- hotel: String {final}<BR ALIGN="LEFT"/>- events: List&lt;String&gt; {final}<BR ALIGN="LEFT"/>- restaurants: List&lt;String&gt; {final}<BR ALIGN="LEFT"/>- admissionTickets: int {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- VacationPlan(builder: Builder)<BR ALIGN="LEFT"/>+ toString(): String</FONT></TD></TR></TABLE>>];
+"VacationPlan.Builder" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>VacationPlan.Builder</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- hotel: String<BR ALIGN="LEFT"/>- events: List&lt;String&gt; {final}<BR ALIGN="LEFT"/>- restaurants: List&lt;String&gt; {final}<BR ALIGN="LEFT"/>- admissionTickets: int</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ hotel(hotel: String): Builder<BR ALIGN="LEFT"/>+ addEvent(event: String): Builder<BR ALIGN="LEFT"/>+ reserveRestaurant(restaurant: String): Builder<BR ALIGN="LEFT"/>+ admissionTickets(tickets: int): Builder<BR ALIGN="LEFT"/>+ build(): VacationPlan</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "VacationPlan.Builder" [arrowhead=vee, style=dashed, constraint=true, label="configures"];
+"VacationPlan.Builder" -> "VacationPlan" [arrowhead=vee, style=dashed, constraint=false, label="builds"];
+"VacationPlan" -> "VacationPlan.Builder" [arrowhead=vee, style=dashed, constraint=false, label="constructor input"];
+}

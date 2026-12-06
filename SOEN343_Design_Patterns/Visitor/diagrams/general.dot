@@ -1,0 +1,21 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Visitor  |  General anatomy";
+"Client" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Client</B></TD></TR></TABLE>>];
+"Element" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Element</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ accept(visitor: Visitor)</FONT></TD></TR></TABLE>>];
+"ConcreteElementA" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteElementA</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ accept(visitor: Visitor)<BR ALIGN="LEFT"/>+ operationA()</FONT></TD></TR></TABLE>>];
+"ConcreteElementB" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteElementB</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ accept(visitor: Visitor)<BR ALIGN="LEFT"/>+ operationB()</FONT></TD></TR></TABLE>>];
+"Visitor" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Visitor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ visit(element: ConcreteElementA)<BR ALIGN="LEFT"/>+ visit(element: ConcreteElementB)</FONT></TD></TR></TABLE>>];
+"ConcreteVisitor" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>ConcreteVisitor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ visit(element: ConcreteElementA)<BR ALIGN="LEFT"/>+ visit(element: ConcreteElementB)</FONT></TD></TR></TABLE>>];
+{rank=min; "Client";}
+"Client" -> "Element" [arrowhead=vee, style=dashed, constraint=true, label="accept(visitor)"];
+"Client" -> "ConcreteVisitor" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"Element" -> "ConcreteElementA" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Element" -> "ConcreteElementB" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Visitor" -> "ConcreteVisitor" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Element" -> "Visitor" [arrowhead=vee, style=dashed, constraint=false, label="accepts"];
+"Visitor" -> "ConcreteElementA" [arrowhead=vee, style=dashed, constraint=false, label="visits"];
+"Visitor" -> "ConcreteElementB" [arrowhead=vee, style=dashed, constraint=false, label="visits"];
+}

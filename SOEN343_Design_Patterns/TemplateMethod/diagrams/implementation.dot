@@ -1,0 +1,14 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="TemplateMethod  |  Starbuzz coffee and tea";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"CaffeineBeverage" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>CaffeineBeverage</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ prepareRecipe(): void {final}<BR ALIGN="LEFT"/><I># brew(): void</I><BR ALIGN="LEFT"/><I># addCondiments(): void</I><BR ALIGN="LEFT"/>- boilWater(): void<BR ALIGN="LEFT"/>- pourInCup(): void</FONT></TD></TR></TABLE>>];
+"Coffee" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Coffee</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># brew(): void<BR ALIGN="LEFT"/># addCondiments(): void</FONT></TD></TR></TABLE>>];
+"Tea" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Tea</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># brew(): void<BR ALIGN="LEFT"/># addCondiments(): void</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "CaffeineBeverage" [arrowhead=vee, style=dashed, constraint=true, label="prepareRecipe()"];
+"CaffeineBeverage" -> "Coffee" [dir=back, arrowtail=empty, style=solid, weight=5];
+"CaffeineBeverage" -> "Tea" [dir=back, arrowtail=empty, style=solid, weight=5];
+}

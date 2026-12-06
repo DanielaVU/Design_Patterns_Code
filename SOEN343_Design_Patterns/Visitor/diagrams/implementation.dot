@@ -1,0 +1,25 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Visitor  |  Menu visitors";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"MenuComponent" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>MenuComponent</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ accept(visitor: MenuVisitor): void</FONT></TD></TR></TABLE>>];
+"Menu" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Menu</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- name: String {final}<BR ALIGN="LEFT"/>- children: List&lt;MenuComponent&gt; {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Menu(name: String)<BR ALIGN="LEFT"/>+ getName(): String<BR ALIGN="LEFT"/>+ add(component: MenuComponent): void<BR ALIGN="LEFT"/>+ getChildren(): List&lt;MenuComponent&gt;<BR ALIGN="LEFT"/>+ accept(visitor: MenuVisitor): void</FONT></TD></TR></TABLE>>];
+"MenuItem" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>MenuItem</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- name: String {final}<BR ALIGN="LEFT"/>- price: double {final}<BR ALIGN="LEFT"/>- vegetarian: boolean {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ MenuItem(name: String, price: double, vegetarian: boolean)<BR ALIGN="LEFT"/>+ getName(): String<BR ALIGN="LEFT"/>+ getPrice(): double<BR ALIGN="LEFT"/>+ isVegetarian(): boolean<BR ALIGN="LEFT"/>+ accept(visitor: MenuVisitor): void</FONT></TD></TR></TABLE>>];
+"MenuVisitor" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>MenuVisitor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ visit(menu: Menu): void<BR ALIGN="LEFT"/>+ visit(item: MenuItem): void</FONT></TD></TR></TABLE>>];
+"PriceVisitor" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>PriceVisitor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- total: double</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ visit(menu: Menu): void<BR ALIGN="LEFT"/>+ visit(item: MenuItem): void<BR ALIGN="LEFT"/>+ getTotal(): double</FONT></TD></TR></TABLE>>];
+"VegetarianVisitor" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>VegetarianVisitor</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ visit(menu: Menu): void<BR ALIGN="LEFT"/>+ visit(item: MenuItem): void</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "MenuComponent" [arrowhead=vee, style=dashed, constraint=true, label="accept(visitor)"];
+"Main" -> "PriceVisitor" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"Main" -> "VegetarianVisitor" [arrowhead=vee, style=dashed, constraint=true, label="creates"];
+"MenuComponent" -> "MenuVisitor" [arrowhead=vee, style=dashed, constraint=false, label="accepts"];
+"MenuVisitor" -> "Menu" [arrowhead=vee, style=dashed, constraint=false, label="visit parameter"];
+"MenuVisitor" -> "MenuItem" [arrowhead=vee, style=dashed, constraint=false, label="visit parameter"];
+"MenuComponent" -> "Menu" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"MenuComponent" -> "MenuItem" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"MenuVisitor" -> "PriceVisitor" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"MenuVisitor" -> "VegetarianVisitor" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Menu" -> "MenuComponent" [dir=both, arrowtail=odiamond, arrowhead=vee, constraint=false, label="children (0..*)"];
+}

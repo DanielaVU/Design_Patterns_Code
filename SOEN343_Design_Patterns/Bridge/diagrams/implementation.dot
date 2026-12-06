@@ -1,0 +1,22 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Bridge  |  Employee type and payment type";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"Employee" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#EDE9FE"><FONT POINT-SIZE="11">«abstract»</FONT><BR/><B><I>Employee</I></B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"># pay: Pay<BR ALIGN="LEFT"/># monthlySalary: double<BR ALIGN="LEFT"/># hourlyRate: double<BR ALIGN="LEFT"/># hours: int</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ Employee(pay: Pay, monthlySalary: double, hourlyRate: double, hours: int)<BR ALIGN="LEFT"/>+ setPay(pay: Pay): void<BR ALIGN="LEFT"/><I>+ calcSalary(): double</I></FONT></TD></TR></TABLE>>];
+"TechEmployee" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>TechEmployee</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ TechEmployee(pay: Pay, monthly: double, hourly: double, hours: int)<BR ALIGN="LEFT"/>+ calcSalary(): double</FONT></TD></TR></TABLE>>];
+"SalesEmployee" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>SalesEmployee</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- commission: double {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ SalesEmployee(pay: Pay, monthly: double, hourly: double, hours: int, commission: double)<BR ALIGN="LEFT"/>+ getCommission(): double<BR ALIGN="LEFT"/>+ calcSalary(): double</FONT></TD></TR></TABLE>>];
+"Pay" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Pay</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ payTechEmp(employee: TechEmployee): double<BR ALIGN="LEFT"/>+ paySalesEmp(employee: SalesEmployee): double</FONT></TD></TR></TABLE>>];
+"PayPerHour" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>PayPerHour</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ payTechEmp(employee: TechEmployee): double<BR ALIGN="LEFT"/>+ paySalesEmp(employee: SalesEmployee): double</FONT></TD></TR></TABLE>>];
+"PayPerMonth" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>PayPerMonth</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ payTechEmp(employee: TechEmployee): double<BR ALIGN="LEFT"/>+ paySalesEmp(employee: SalesEmployee): double</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "Employee" [arrowhead=vee, style=dashed, constraint=true, label="configures"];
+"Pay" -> "TechEmployee" [arrowhead=vee, style=dashed, constraint=false, label="parameter"];
+"Pay" -> "SalesEmployee" [arrowhead=vee, style=dashed, constraint=false, label="parameter"];
+"Employee" -> "TechEmployee" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Employee" -> "SalesEmployee" [dir=back, arrowtail=empty, style=solid, weight=5];
+"Pay" -> "PayPerHour" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Pay" -> "PayPerMonth" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Employee" -> "Pay" [dir=both, arrowtail=odiamond, arrowhead=vee, constraint=false, label="pay"];
+}

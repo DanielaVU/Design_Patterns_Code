@@ -1,0 +1,31 @@
+digraph UML {
+graph [rankdir=TB, bgcolor="white", pad="0.23", nodesep="0.38", ranksep="0.75", splines=polyline, fontname="DejaVu Sans", fontsize=16, labelloc=t, labeljust=l, outputorder=edgesfirst];
+node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+edge [fontname="DejaVu Sans", fontsize=9, color="#475569", fontcolor="#334155", arrowsize=0.8, penwidth=1.15];
+label="Builder  |  Director: car and manual";
+"Main" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10"><U>+ main(args: String[]): void</U></FONT></TD></TR></TABLE>>];
+"Director" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Director</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ makeSportsCar(builder: Builder): void<BR ALIGN="LEFT"/>+ makeSUV(builder: Builder): void</FONT></TD></TR></TABLE>>];
+"Builder" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Builder</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ reset(): void<BR ALIGN="LEFT"/>+ setSeats(number: int): void<BR ALIGN="LEFT"/>+ setEngine(engine: Engine): void<BR ALIGN="LEFT"/>+ setTripComputer(): void<BR ALIGN="LEFT"/>+ setGPS(): void</FONT></TD></TR></TABLE>>];
+"CarBuilder" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>CarBuilder</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- car: Car</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ reset(): void<BR ALIGN="LEFT"/>+ setSeats(number: int): void<BR ALIGN="LEFT"/>+ setEngine(engine: Engine): void<BR ALIGN="LEFT"/>+ setTripComputer(): void<BR ALIGN="LEFT"/>+ setGPS(): void<BR ALIGN="LEFT"/>+ getResult(): Car</FONT></TD></TR></TABLE>>];
+"CarManualBuilder" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>CarManualBuilder</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">- manual: Manual</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ reset(): void<BR ALIGN="LEFT"/>+ setSeats(number: int): void<BR ALIGN="LEFT"/>+ setEngine(engine: Engine): void<BR ALIGN="LEFT"/>+ setTripComputer(): void<BR ALIGN="LEFT"/>+ setGPS(): void<BR ALIGN="LEFT"/>+ getResult(): Manual</FONT></TD></TR></TABLE>>];
+"Car" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Car</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">~ seats: int<BR ALIGN="LEFT"/>~ engine: Engine<BR ALIGN="LEFT"/>~ tripComputer: boolean<BR ALIGN="LEFT"/>~ gps: boolean</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ toString(): String</FONT></TD></TR></TABLE>>];
+"Manual" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>Manual</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">~ instructions: List&lt;String&gt; {final}</FONT></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ toString(): String</FONT></TD></TR></TABLE>>];
+"Engine" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#DBEAFE"><FONT POINT-SIZE="11">«interface»</FONT><BR/><B>Engine</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getName(): String</FONT></TD></TR></TABLE>>];
+"SportEngine" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>SportEngine</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getName(): String</FONT></TD></TR></TABLE>>];
+"SUVEngine" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#475569" BGCOLOR="#FFFFFF"><TR><TD BGCOLOR="#E8F3EF"><FONT POINT-SIZE="11"> </FONT><B>SUVEngine</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="10">+ getName(): String</FONT></TD></TR></TABLE>>];
+{rank=min; "Main";}
+"Main" -> "Director" [arrowhead=vee, style=dashed, constraint=true, label="uses"];
+"Main" -> "CarBuilder" [arrowhead=vee, style=dashed, constraint=true, label="gets result"];
+"Main" -> "CarManualBuilder" [arrowhead=vee, style=dashed, constraint=true, label="gets result"];
+"Director" -> "Builder" [arrowhead=vee, style=dashed, constraint=false, label="orders steps"];
+"Director" -> "SportEngine" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"Director" -> "SUVEngine" [arrowhead=vee, style=dashed, constraint=false, label="creates"];
+"Builder" -> "Engine" [arrowhead=vee, style=dashed, constraint=false, label="parameter"];
+"Builder" -> "CarBuilder" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Builder" -> "CarManualBuilder" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Engine" -> "SportEngine" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"Engine" -> "SUVEngine" [dir=back, arrowtail=empty, style=dashed, weight=5];
+"CarBuilder" -> "Car" [arrowhead=vee, constraint=false, label="car"];
+"CarManualBuilder" -> "Manual" [arrowhead=vee, constraint=false, label="manual"];
+"Car" -> "Engine" [arrowhead=vee, constraint=false, label="engine"];
+}

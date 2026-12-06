@@ -2,6 +2,14 @@
 
 Independent Java study examples reconstructed from the two supplied lecture PDFs. Each folder has one public class/interface per source file, its own package, a `Main.java` client, and a README with the source PDF pages and participant mapping. Java 17+; no external dependencies. Open a folder and follow its README, or compile all folders from this root using `javac -d out */*.java` (Bash) and run e.g. `java -cp out iterator.Main`. In PowerShell: `javac -d out (Get-ChildItem -Recurse -Filter *.java).FullName`.
 
+## UML study guide
+
+**Open [START_HERE.html](START_HERE.html)** after extracting the ZIP to browse all patterns offline in a browser. Each folder also includes an expanded README and a matching `Study.html`. General anatomy and implementation diagrams are available as PNG previews, zoomable SVGs, and editable Graphviz DOT sources.
+
+- 17 general anatomy diagrams and 23 example-specific diagrams (40 total).
+- Every original source class is covered across the example diagrams, including nested classes. Selected dependencies are shown rather than every incidental Java dependency.
+- All Java code and expected-output files are preserved unchanged.
+
 ## Index
 
 - **Strategy** — Midterm PDF pp. 113–118 (iDuck). Duck simulator with independently interchangeable flying and quacking behaviors.
